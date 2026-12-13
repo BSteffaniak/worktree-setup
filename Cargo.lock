@@ -106,8 +106,8 @@ dependencies = [
 
 [[package]]
 name = "bmux_config_composition"
-version = "0.0.1-alpha.4"
-source = "git+https://github.com/BSteffaniak/bmux?branch=master#37e1dd66a6e4da89c83b7ed9b6c6af6fe02871de"
+version = "0.0.1-alpha.5"
+source = "git+https://github.com/BSteffaniak/bmux?branch=master#62406599642ece0c02bd27898c29000d51956fef"
 dependencies = [
  "bmux_toml",
  "libc",
@@ -116,8 +116,8 @@ dependencies = [
 
 [[package]]
 name = "bmux_toml"
-version = "0.0.1-alpha.4"
-source = "git+https://github.com/BSteffaniak/bmux?branch=master#37e1dd66a6e4da89c83b7ed9b6c6af6fe02871de"
+version = "0.0.1-alpha.5"
+source = "git+https://github.com/BSteffaniak/bmux?branch=master#62406599642ece0c02bd27898c29000d51956fef"
 dependencies = [
  "serde",
 ]

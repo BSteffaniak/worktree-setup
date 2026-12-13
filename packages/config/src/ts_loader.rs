@@ -18,7 +18,7 @@
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use rquickjs::loader::{Loader, Resolver};
+use rquickjs::loader::{ImportAttributes, Loader, Resolver};
 use rquickjs::{Context, Ctx, Module, Runtime, Value};
 
 use crate::error::ConfigError;
@@ -116,7 +116,13 @@ impl swc_common::errors::Emitter for SilentEmitter {
 struct TsResolver;
 
 impl Resolver for TsResolver {
-    fn resolve(&mut self, _ctx: &Ctx<'_>, base: &str, name: &str) -> rquickjs::Result<String> {
+    fn resolve<'js>(
+        &mut self,
+        _ctx: &Ctx<'js>,
+        base: &str,
+        name: &str,
+        _attributes: Option<ImportAttributes<'js>>,
+    ) -> rquickjs::Result<String> {
         let base_dir = Path::new(base).parent().unwrap_or_else(|| Path::new("."));
 
         let candidate = base_dir.join(name);
@@ -150,7 +156,12 @@ impl Resolver for TsResolver {
 struct TsLoader;
 
 impl Loader for TsLoader {
-    fn load<'js>(&mut self, ctx: &Ctx<'js>, name: &str) -> rquickjs::Result<Module<'js>> {
+    fn load<'js>(
+        &mut self,
+        ctx: &Ctx<'js>,
+        name: &str,
+        _attributes: Option<ImportAttributes<'js>>,
+    ) -> rquickjs::Result<Module<'js>> {
         let path = Path::new(name);
         let source =
             std::fs::read_to_string(path).map_err(|_| rquickjs::Error::new_loading(name))?;

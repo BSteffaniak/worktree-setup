@@ -37,7 +37,7 @@ These deterministic collections ensure consistent iteration order across runs, w
 
 After making changes, verify:
 
-- [ ] Run `cargo fmt` to format all code
+- [ ] Run `clippier fmt` to format changed files
 - [ ] Run `cargo clippy --all-targets -- -D warnings` to check for warnings
 - [ ] Run `cargo test` to ensure tests pass
 - [ ] Run `cargo doc --no-deps` to verify documentation builds

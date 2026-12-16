@@ -6,7 +6,7 @@
 - **Rust test**: `cargo test` (all packages), `cargo test -p <package>` (single package)
 - **Rust lint**: `cargo clippy --all-targets`
 - **Rust lint enforce no warnings**: `cargo clippy --all-targets -- -D warnings`
-- **Format**: `cargo fmt` (Rust) for ALL packages in the workspace
+- **Format**: `clippier fmt` from the repository root
 - **Install globally**: `cargo install --path packages/cli`
 
 ## Code Style Guidelines
